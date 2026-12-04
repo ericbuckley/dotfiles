@@ -1,2 +1,2 @@
-# Repository files consumed by initialization scripts, not linked.
+# Files used by initialization scripts or imported manually, not linked.
 homebrew/Brewfile

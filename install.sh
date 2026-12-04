@@ -60,7 +60,7 @@ function linkDotfile {
 	DEST="${HOME}/${2}"
 
 	if [ -f "${DEST}" ]; then
-		if [ -L "${DEST}" ] && [ "$(readlink -- "${DEST}")" = "${1}/${2}" ]; then
+		if [ -L "${DEST}" ] && [ "$(readlink "${DEST}")" = "${1}/${2}" ]; then
 			# existing file is link and it already matches
 			return
 		fi
@@ -117,14 +117,14 @@ for GROUP in *; do
 		continue
 	fi
 	if [ -d "${GROUP}" ]; then
-		find "${GROUP}" ! -name 'init.script' -type f | while read -r FILE; do
+		find "${GROUP}" ! -name 'init.script' -type f -print0 | while IFS= read -r -d '' FILE; do
 			# Installer inputs and other repository-only files are listed here
 			# instead of being linked into the home directory.
 			if is_ignored "${FILE}"; then
 				continue
 			fi
 
-			RELPATH=$(realpath --relative-to="${GROUP}" "${FILE}")
+			RELPATH="${FILE#"${GROUP}/"}"
 			linkDotfile "${PWD}/${GROUP}" "${RELPATH}"
 		done
 	fi
