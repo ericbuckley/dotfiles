@@ -7,12 +7,14 @@ export LANG=en_US.UTF-8
 # path for local installs
 export PATH="$HOME/.local/bin:$PATH"
 
-# configure homebrew [optionally]
-for brew_path in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+# Set up Homebrew if installed, including a copy in the home directory.
+for brew_path in /opt/homebrew/bin/brew /usr/local/bin/brew "$HOME/.local/homebrew/bin/brew"; do
     if [[ -x "$brew_path" ]]; then
-        eval "$("$brew_path" shellenv)"; break
+        eval "$("$brew_path" shellenv zsh)"
+        break
     fi
 done
+unset brew_path
 # eza settings
 _EZA_PARAMS=('--git' '--group' '--icons' '--group-directories-first' '--time-style=long-iso' '--color-scale=all')
 # pure prompt settings
@@ -26,20 +28,20 @@ zstyle ':omz:plugins:docker' legacy-completion yes
 # initialize antidote
 source "${ZDOTDIR}/.antidote/antidote.zsh"
 source <(antidote init)
-# install zsh plugins
+# Load eza and tmux plugins only when their commands are on PATH.
 antidote bundle <<EOF
 sindresorhus/pure
 
 atuinsh/atuin
 MichaelAquilina/zsh-you-should-use
-z-shell/zsh-eza
+$(if (( $+commands[eza] )); then print -r -- 'z-shell/zsh-eza'; fi)
 fdellwing/zsh-bat
 bigH/git-fuzzy path:bin kind:path
 
 getantidote/use-omz
 ohmyzsh/ohmyzsh path:plugins/git
 ohmyzsh/ohmyzsh path:plugins/docker
-ohmyzsh/ohmyzsh path:plugins/tmux
+$(if (( $+commands[tmux] )); then print -r -- 'ohmyzsh/ohmyzsh path:plugins/tmux'; fi)
 ohmyzsh/ohmyzsh path:plugins/kubectl
 
 zsh-users/zsh-syntax-highlighting
@@ -78,17 +80,23 @@ fi
 # tty reset
 stty sane
 ttyctl -f
-# gpg
-export GPG_TTY=$(tty)
-gpg-connect-agent updatestartuptty /bye >/dev/null
+# Point GnuPG at this terminal when it is installed.
+if [[ -t 0 ]] && (( $+commands[gpg-connect-agent] )); then
+    export GPG_TTY=$(tty)
+    gpg-connect-agent updatestartuptty /bye >/dev/null
+fi
 # default editor
 export EDITOR='nvim'
 # pi configuration
 export PI_CODING_AGENT_DIR="$HOME/.config/pi/agent"
-# default bat settings
-export PAGER='bat'
-export BAT_STYLE='changes,grid,header-filename,snip'
-export BAT_PAGING='never'
+# Use bat when installed, otherwise use the system pager.
+if (( $+commands[bat] )); then
+    export PAGER='bat'
+    export BAT_STYLE='changes,grid,header-filename,snip'
+    export BAT_PAGING='never'
+else
+    export PAGER='less'
+fi
 # Force Emacs keybindings (overrides EDITOR=nvim default)
 bindkey -e
 
