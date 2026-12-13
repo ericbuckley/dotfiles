@@ -5,3 +5,10 @@ ZDOTDIR=${ZDOTDIR:-$HOME}
 if [ ! -d "${ZDOTDIR}/.antidote" ]; then
     git clone --depth=1 https://github.com/mattmc3/antidote.git "${ZDOTDIR}/.antidote"
 fi
+
+LOCAL_ZSHRC="${HOME}/.config/local/zshrc"
+if [ ! -e "${LOCAL_ZSHRC}" ] && [ ! -L "${LOCAL_ZSHRC}" ]; then
+    mkdir -p "$(dirname "${LOCAL_ZSHRC}")"
+    (umask 077; : > "${LOCAL_ZSHRC}")
+    echo "Add host-specific Zsh settings to ~/.config/local/zshrc"
+fi

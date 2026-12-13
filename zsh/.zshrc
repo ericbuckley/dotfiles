@@ -102,5 +102,5 @@ bindkey -e
 
 # For a full list of active aliases, run `alias`.
 [[ -f "$HOME/.aliases" ]] && source "$HOME/.aliases"
-# load any host specific zsh configurations
-[[ -f "${HOME}/.zshrc.local" ]] && source "${HOME}/.zshrc.local"
+# Load host-specific Zsh settings kept outside the dotfiles repo.
+[[ -f "${HOME}/.config/local/zshrc" ]] && source "${HOME}/.config/local/zshrc"
