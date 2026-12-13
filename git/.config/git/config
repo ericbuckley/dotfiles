@@ -41,7 +41,7 @@
 [github]
     user = ericbuckley
 [include]
-    path = ~/.config/local/.gitconfig.local
+    path = ~/.config/local/gitconfig
 [init]
     defaultBranch = main
 [merge]

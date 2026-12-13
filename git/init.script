@@ -1,4 +1,5 @@
 #!/bin/sh
 
-touch "${HOME}/.gitconfig.local"
-echo "Add your custom git gpg signing key to ~/.gitconfig.local"
+mkdir -p "${HOME}/.config/local"
+touch "${HOME}/.config/local/gitconfig"
+echo "Add your custom Git settings to ~/.config/local/gitconfig"
