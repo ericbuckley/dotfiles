@@ -80,11 +80,6 @@ fi
 # tty reset
 stty sane
 ttyctl -f
-# Point GnuPG at this terminal when it is installed.
-if [[ -t 0 ]] && (( $+commands[gpg-connect-agent] )); then
-    export GPG_TTY=$(tty)
-    gpg-connect-agent updatestartuptty /bye >/dev/null
-fi
 # default editor
 export EDITOR='nvim'
 # pi configuration

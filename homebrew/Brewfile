@@ -59,8 +59,6 @@ brew "node"
 brew "pandoc"
 # AI agent toolkit
 brew "pi-coding-agent"
-# Passphrase entry dialog utilizing the Assuan protocol
-brew "pinentry"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # CLI proxy to minimize LLM token consumption
@@ -94,7 +92,6 @@ cask "docker-desktop"
 cask "firefox"
 cask "ghostty"
 cask "google-chrome"
-cask "gpg-suite-no-mail"
 cask "handbrake-app"
 cask "hazeover"
 cask "itsycal"
