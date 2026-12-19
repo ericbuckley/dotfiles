@@ -16,14 +16,15 @@
       "openai-codex/gpt-6-luna"
     ],
     "general": [
-      "openai-codex/gpt-6-luna"
+      "openai-codex/gpt-6-luna",
+      "openai-codex/gpt-6.2-sol"
     ],
     "coding": [
       "openai-codex/gpt-6-luna",
       "openai-codex/gpt-6.2-sol"
     ],
     "frontier": [
-      "openai-codex/gpt-6.2-sol"
+      "openai-codex/gpt-6.3-astra"
     ]
   },
   "rules": [
@@ -130,6 +131,9 @@
         "scoped"
       ],
       "openai-codex/gpt-6.2-sol": [
+        "scoped"
+      ],
+      "openai-codex/gpt-6.3-astra": [
         "scoped"
       ]
     }

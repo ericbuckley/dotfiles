@@ -3,7 +3,7 @@ description: Generate a conventional commit message from staged git changes
 ---
 Review the currently staged git changes and write a commit message that follows the Conventional Commits 1.0.0 specification.
 
-Run `rtk git diff -U10 --staged` to inspect the staged changes.
+Run `rtk git diff -U10 --staged -- . ':!*.lock' ':!package-lock.json' ':!pnpm-lock.yaml' ':!go.sum'` to inspect changes.
 
 Requirements:
 - Inspect the staged changes yourself using git tools.

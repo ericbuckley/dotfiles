@@ -7,7 +7,8 @@
     "google/gemini-flash-latest",
     "google/gemini-flash-lite-latest",
     "openai-codex/gpt-6-luna",
-    "openai-codex/gpt-6.2-sol"
+    "openai-codex/gpt-6.2-sol",
+    "openai-codex/gpt-6.3-astra"
   ],
   "defaultThinkingLevel": "high",
   "packages": [
