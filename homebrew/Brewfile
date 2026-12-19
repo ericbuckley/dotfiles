@@ -7,8 +7,6 @@ brew "atuin"
 brew "bash"
 # Clone of cat with syntax highlighting and Git integration
 brew "bat"
-# Cross-platform make
-brew "cmake"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
 # Get a file from an HTTP, HTTPS or FTP server
@@ -31,6 +29,8 @@ brew "git"
 brew "git-delta"
 # Audit git repos for secrets
 brew "gitleaks"
+# OpenPGP
+brew "gnupg"
 # GNU implementation of the famous stream editor
 brew "gnu-sed"
 # GNU Transport Layer Security (TLS) Library
