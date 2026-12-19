@@ -18,6 +18,7 @@ unset brew_path
 # eza settings
 _EZA_PARAMS=('--git' '--group' '--icons' '--group-directories-first' '--time-style=long-iso' '--color-scale=all')
 # pure prompt settings
+export PURE_GIT_PULL=0
 zstyle :prompt:pure:git:branch color green
 zstyle :prompt:pure:git:dirty color magenta
 # omz settings
@@ -28,14 +29,14 @@ zstyle ':omz:plugins:docker' legacy-completion yes
 # initialize antidote
 source "${ZDOTDIR}/.antidote/antidote.zsh"
 source <(antidote init)
-# Load eza and tmux plugins only when their commands are on PATH.
+# Load eza, bat, and tmux plugins only when their commands are on PATH.
 antidote bundle <<EOF
 sindresorhus/pure
 
 atuinsh/atuin
 MichaelAquilina/zsh-you-should-use
 $(if (( $+commands[eza] )); then print -r -- 'z-shell/zsh-eza'; fi)
-fdellwing/zsh-bat
+$(if (( $+commands[bat] )); then print -r -- 'fdellwing/zsh-bat'; fi)
 bigH/git-fuzzy path:bin kind:path
 
 getantidote/use-omz
