@@ -23,6 +23,10 @@ require("lazy").setup({
   { "nvim-lualine/lualine.nvim" },
   { "junegunn/limelight.vim" },
   { "f-person/auto-dark-mode.nvim" },
+  {
+    'MeanderingProgrammer/render-markdown.nvim',
+    dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }, -- if you prefer nvim-web-devicons
+  },
 
   -- === Editing ===
   { "preservim/nerdcommenter" },
@@ -281,7 +285,7 @@ vim.g.ale_fixers = {
   sh = { 'shfmt' },
   xml = { 'xmlformatter' },
   sql = { 'sqfluff' },
-  markdown = { 'prettier' },
+  markdown = { 'markdownlint_cli2' },
 }
 
 vim.diagnostic.config({
@@ -343,7 +347,7 @@ require("minuet").setup({
         },
     },
     virtualtext = {
-        auto_trigger_ft = { '*' },
+        auto_trigger_ft = {},
         keymap = {
             -- accept whole completion
             accept = '<C-y>',
