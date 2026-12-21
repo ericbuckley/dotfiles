@@ -12,7 +12,7 @@ Instructions:
 - Inspect the actual git diff yourself before writing.
 - If an issue identifier such as `#123` or `ABC-456` appears in the branch name, mention it in Related Issues. Otherwise use `[Optional: Insert Issue Link Here]`.
 
-Output only the PR description as Markdown, using the section headings and checklist below. Start with `## Description`. Do not wrap the description in a code fence or add any leading spaces to headings, paragraphs, or top-level list items. Leave blank lines between sections and let the terminal wrap long lines.
+Output only one fenced code block labeled `markdown` so the Markdown syntax stays visible for copying. Inside the block, start with `## Description` and use the section headings and checklist below. Put headings, paragraphs, and top-level list items at the left margin with no leading spaces. Leave blank lines between sections and let the terminal wrap long lines.
 
 ## Description
 - Start with a high-level summary in 2 to 3 sentences.

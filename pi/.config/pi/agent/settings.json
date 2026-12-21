@@ -3,6 +3,10 @@
   "defaultModel": "gpt-6-luna",
   "theme": "system",
   "tuiMode": "regular",
+  "outputPad": 0,
+  "markdown": {
+    "codeBlockIndent": ""
+  },
   "enabledModels": [
     "google/gemini-flash-latest",
     "google/gemini-flash-lite-latest",
